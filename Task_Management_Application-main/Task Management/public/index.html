@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TaskFlow</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <section id="auth-view" class="auth-layout">
+        <div class="brand-panel">
+          <div class="brand-mark">TF</div>
+          <h1>TaskFlow</h1>
+          <p>Plan work, keep priorities visible, and move tasks from idea to done.</p>
+        </div>
+
+        <form id="auth-form" class="auth-card">
+          <div class="form-header">
+            <h2 id="auth-title">Welcome back</h2>
+            <button class="link-button" id="toggle-auth" type="button">Create account</button>
+          </div>
+          <label id="name-field" class="hidden">
+            Name
+            <input id="name" name="name" autocomplete="name" placeholder="Your name">
+          </label>
+          <label>
+            Email
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="demo@example.com" required>
+          </label>
+          <label>
+            Password
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="password123" required>
+          </label>
+          <p id="auth-error" class="error-message" aria-live="polite"></p>
+          <button class="primary-button" type="submit">Sign in</button>
+        </form>
+      </section>
+
+      <section id="app-view" class="app-layout hidden">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Task Management</p>
+            <h1>Today’s board</h1>
+          </div>
+          <div class="account-area">
+            <span id="user-name"></span>
+            <button id="logout" class="secondary-button" type="button">Log out</button>
+          </div>
+        </header>
+
+        <section class="controls">
+          <form id="task-form" class="task-form">
+            <input id="task-id" type="hidden">
+            <label>
+              Task
+              <input id="title" placeholder="Write project brief" required>
+            </label>
+            <label>
+              Notes
+              <textarea id="description" placeholder="Add details, blockers, or next steps"></textarea>
+            </label>
+            <div class="form-grid">
+              <label>
+                Status
+                <select id="status">
+                  <option value="todo">To do</option>
+                  <option value="in_progress">In progress</option>
+                  <option value="done">Done</option>
+                </select>
+              </label>
+              <label>
+                Priority
+                <select id="priority">
+                  <option value="low">Low</option>
+                  <option value="medium" selected>Medium</option>
+                  <option value="high">High</option>
+                </select>
+              </label>
+              <label>
+                Due
+                <input id="due-date" type="date">
+              </label>
+            </div>
+            <p id="task-error" class="error-message" aria-live="polite"></p>
+            <div class="button-row">
+              <button id="save-task" class="primary-button" type="submit">Add task</button>
+              <button id="cancel-edit" class="secondary-button hidden" type="button">Cancel</button>
+            </div>
+          </form>
+
+          <aside class="summary-panel">
+            <div>
+              <span id="total-count">0</span>
+              <p>Total tasks</p>
+            </div>
+            <div>
+              <span id="done-count">0</span>
+              <p>Done</p>
+            </div>
+            <div>
+              <span id="urgent-count">0</span>
+              <p>High priority</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="filters">
+          <input id="search" type="search" placeholder="Search tasks">
+          <select id="filter-status" aria-label="Filter by status">
+            <option value="all">All statuses</option>
+            <option value="todo">To do</option>
+            <option value="in_progress">In progress</option>
+            <option value="done">Done</option>
+          </select>
+        </section>
+
+        <section id="board" class="board" aria-live="polite"></section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>

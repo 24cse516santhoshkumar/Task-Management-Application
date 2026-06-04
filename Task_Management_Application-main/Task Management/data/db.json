@@ -1,0 +1,11 @@
+{
+  "users": [
+    {
+      "id": "c08a5bf8-3ff6-427b-af8d-879b3a58d6fb",
+      "name": "Demo User",
+      "email": "demo@example.com",
+      "passwordHash": "ef92b778bafe771e89245b89ecbc08a44a4e166c06659911881f383d4473e94f"
+    }
+  ],
+  "tasks": []
+}

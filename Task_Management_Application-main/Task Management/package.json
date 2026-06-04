@@ -1,0 +1,19 @@
+{
+  "name": "task-management-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Full-stack task management application with authentication, task CRUD, and live updates.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js"
+  },
+  "keywords": [
+    "tasks",
+    "auth",
+    "sse",
+    "node"
+  ],
+  "author": "",
+  "license": "MIT"
+}
